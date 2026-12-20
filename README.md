@@ -27,7 +27,7 @@ See `.env.example`.
 | `NEXT_PUBLIC_SITE_URL` | Recommended in production | Public origin of the site, with no trailing slash. Used for canonical URLs, Open Graph, the sitemap, robots, and JSON-LD. |
 | `RESEND_API_KEY` | Required in production | Resend API key used to email contact-form submissions. |
 | `CONTACT_TO_EMAIL` | Optional | Inbox that receives contact messages. Defaults to the email in `src/data/profile.ts`. |
-| `CONTACT_FROM_EMAIL` | Optional | Sender shown on contact emails. Defaults to `Portfolio Contact <beth.t@example.com>`. |
+| `CONTACT_FROM_EMAIL` | Optional | Sender shown on contact emails. Defaults to `Portfolio Contact <onboarding@resend.dev>`. |
 
 If `NEXT_PUBLIC_SITE_URL` is unset on Vercel, the app falls back to the production `*.vercel.app` hostname. After you attach a custom domain, set `NEXT_PUBLIC_SITE_URL` to `https://your-domain.com` and redeploy.
 

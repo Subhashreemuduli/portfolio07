@@ -33,7 +33,7 @@ export async function sendContactEmail(submission: ContactSubmission) {
   const to = process.env.CONTACT_TO_EMAIL?.trim() || profile.email;
   const from =
     process.env.CONTACT_FROM_EMAIL?.trim() ||
-    "Portfolio Contact <beth.t@example.com>";
+    "Portfolio Contact <onboarding@resend.dev>";
 
   const resend = new Resend(apiKey);
   const safeName = sanitizeHeader(submission.name);
