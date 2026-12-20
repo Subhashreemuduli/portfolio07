@@ -95,7 +95,7 @@ export const contactContent = {
   ctaEyebrow: "Open to opportunities",
   ctaTitle: "Have a product, role, or idea in mind?",
   ctaSubtitle:
-    "I'm available for frontend-focused full stack work across React, Next.js, and real-time product experiences.",
+    "I'm available for fullstack frontend work across React, Next.js, banking workflows, AI products, and real-time experiences.",
   ctaPrimary: "Email me",
   ctaSecondary: "Write a message",
   fields: {

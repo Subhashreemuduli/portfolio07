@@ -29,10 +29,10 @@ export const aboutContent: AboutContent = {
     "I design and ship interfaces that stay fast, clear, and reliable after they leave the prototype stage.",
   highlights: [
     {
-      id: "microfrontends",
-      title: "Microfrontends & Architecture",
+      id: "banking",
+      title: "Banking Back-Office Workflows",
       description:
-        "Modular frontend architecture so teams can build and release independently.",
+        "Loan origination, KYM/KYC onboarding and ReKYM refresh screens for bank operations.",
       icon: "layers",
     },
     {
@@ -45,7 +45,7 @@ export const aboutContent: AboutContent = {
       id: "performance",
       title: "Performance with WebAssembly & Web Workers",
       description:
-        "Heavy in-browser work moved off the main thread to keep the UI responsive.",
+        "Heavy in-browser work moved off the main thread, with Serwist service workers for PWA offline use.",
       icon: "cpu",
     },
   ],

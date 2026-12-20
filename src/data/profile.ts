@@ -1,5 +1,5 @@
 export type ProfileStat = {
-  value: number;
+  value: string;
   suffix: string;
   label: string;
   detail?: string;
@@ -8,6 +8,7 @@ export type ProfileStat = {
 export type Profile = {
   name: string;
   title: string;
+  heroTitle: string;
   taglines: string[];
   location: string;
   photoSrc: string;
@@ -22,11 +23,10 @@ export type Profile = {
 
 export const profile: Profile = {
   name: "Subhashree Muduli",
-  title: "Full Stack Developer (Frontend Focused)",
+  title: "Fullstack Engineer (Frontend Focused)",
+  heroTitle: "Fullstack Engineer (Frontend Focused) | AI Prompt Engineer",
   taglines: [
-    "I build scalable React & Next.js applications",
-    "Microfrontends, RBAC & real-time experiences",
-    "Privacy-first, in-browser tools with WebAssembly",
+    "I build scalable React and Next.js products, including banking workflows, AI SaaS, and privacy-first browser tools.",
   ],
   location: "Bengaluru, Karnataka",
   photoSrc: "/profile.jpg",
@@ -36,16 +36,16 @@ export const profile: Profile = {
   linkedin: "https://linkedin.com/in/subhashree-muduli-41b371223",
   github: "https://github.com/Subhashreemuduli",
   summary:
-    "Frontend-focused full stack developer with 3+ years of experience building scalable, production-ready web applications for product companies and enterprise teams. Strong in React, Next.js and TypeScript, with hands-on delivery of microfrontends, RBAC, real-time chat/voice (WebSockets, SSE), WebAssembly browser tooling, PWAs and embeddable widgets. I own features end-to-end, from UI architecture and API integration to testing and release.",
+    "Fullstack Engineer (Frontend Focused) and AI Prompt Engineer with 3.10 years of experience building scalable, production-ready web applications for product companies and enterprise teams. Strong in React, Next.js and TypeScript, with delivery across microfrontends, RBAC, real-time chat/voice (WebSockets, SSE), LLM prompt design, WebAssembly browser tooling, PWAs and banking back-office workflows. I own features end-to-end, from UI architecture and API integration to testing and release.",
   stats: [
-    { value: 3, suffix: "+", label: "Years Experience" },
+    { value: "3.10", suffix: "", label: "Years Experience" },
     {
-      value: 20,
+      value: "20",
       suffix: "+",
       label: "Tools Shipped",
       detail: "PDF/Word toolkit",
     },
-    { value: 2, suffix: "", label: "Companies" },
-    { value: 6, suffix: "+", label: "Production Products" },
+    { value: "2", suffix: "", label: "Companies" },
+    { value: "6", suffix: "+", label: "Production Products" },
   ],
 };

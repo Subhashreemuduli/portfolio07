@@ -67,6 +67,6 @@ Update these files when your details change:
 - `src/data/education.ts` — education
 - `src/data/projects.ts` — project cards, links, and tech
 - `src/data/site.ts` — nav labels, section copy, resume path
-- `public/resume.pdf` — replace the placeholder PDF with your real resume
+- `public/resume.pdf` — downloadable resume served by the Resume buttons
 
 SEO title, description, keywords, Open Graph, and Twitter card are generated from the profile data in `src/lib/seo.ts` and `src/app/layout.tsx`.

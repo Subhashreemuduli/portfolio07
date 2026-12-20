@@ -16,6 +16,7 @@ import {
   FileStack,
   MessageCircle,
   Monitor,
+  Landmark,
   Scale,
   Shield,
   X,
@@ -39,6 +40,7 @@ import { useUIStore } from "@/store/useUIStore";
 
 const projectIcons = {
   "pdf-word-toolkit": FileStack,
+  "banking-back-office": Landmark,
   "forgenite-ai-agent-saas": Bot,
   "embeddable-chat-voice-widget": MessageCircle,
   "idocx-rbac-permissions": Shield,
@@ -352,7 +354,9 @@ function ProjectModal({
               <ProjectCover project={project} compact />
               <div className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4">
                 <div className="min-w-0">
-                  <MetaLabel tone="accent">{project.category}</MetaLabel>
+                  <MetaLabel tone="accent">
+                    {project.categoryLabel ?? project.category}
+                  </MetaLabel>
                   <h3
                     id="project-modal-title"
                     className="mt-1 font-heading text-lg font-semibold tracking-tight break-words sm:text-xl"
@@ -396,7 +400,9 @@ export function Projects() {
       return projects;
     }
 
-    return projects.filter((project) => project.category === projectFilter);
+    return projects.filter((project) =>
+      (project.categories ?? [project.category]).includes(projectFilter),
+    );
   }, [projectFilter]);
 
   return (

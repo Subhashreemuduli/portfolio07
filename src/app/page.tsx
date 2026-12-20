@@ -1,7 +1,25 @@
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Hero } from "@/components/sections/Hero";
 import { Navbar } from "@/components/sections/Navbar";
 import { SectionFallback } from "@/components/ui/SectionFallback";
+import { seoTitle } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
+
+const siteUrl = getSiteUrl();
+
+export const metadata: Metadata = {
+  openGraph: {
+    images: [
+      {
+        url: `${siteUrl}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: seoTitle,
+      },
+    ],
+  },
+};
 
 const About = dynamic(
   () => import("@/components/sections/About").then((mod) => mod.About),

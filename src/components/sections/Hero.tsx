@@ -14,7 +14,6 @@ import { heroContent } from "@/data/site";
 import { profile } from "@/data/profile";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { useTypewriter } from "@/hooks/useTypewriter";
 import { cn } from "@/lib/utils";
 
 const yearsExperience = profile.stats.find(
@@ -47,7 +46,6 @@ function HeroPortrait({
 }
 
 export function Hero() {
-  const typedTagline = useTypewriter(profile.taglines);
   const prefersReducedMotion = usePrefersReducedMotion();
   const canParallax = useMediaQuery(
     "(pointer: fine) and (hover: hover) and (min-width: 1024px)",
@@ -93,18 +91,14 @@ export function Hero() {
             </div>
           </div>
 
-          <p className="mt-4 text-base text-muted sm:text-xl">{profile.title}</p>
+          <p className="mt-4 text-base text-muted sm:text-xl">{profile.heroTitle}</p>
           <p className="mt-3 inline-flex items-center gap-2 text-sm text-muted">
             <MapPin className="size-4 text-accent" />
             {profile.location}
           </p>
 
           <p className="mt-4 min-h-8 text-base text-foreground sm:text-lg">
-            <span className="sr-only">{profile.taglines[0]}</span>
-            <span aria-hidden="true">
-              {typedTagline}
-              <span className="typewriter-caret ml-0.5 inline-block h-5 w-px translate-y-0.5 bg-accent" />
-            </span>
+            {profile.taglines[0]}
           </p>
 
           <div className="mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-3">

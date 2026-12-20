@@ -23,6 +23,7 @@ export const skills: SkillGroup[] = [
       "Redux Saga",
       "Zustand",
       "SWR",
+      "React Hook Form",
       "Tailwind CSS",
       "Material UI",
       "Bootstrap",
@@ -34,6 +35,8 @@ export const skills: SkillGroup[] = [
       "Microfrontends",
       "RBAC",
       "PWA",
+      "Service Workers",
+      "Serwist",
       "Web Workers",
       "WebAssembly",
       "Electron",
@@ -44,7 +47,7 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    category: "APIs & Quality",
+    category: "APIs & AI",
     items: [
       "REST",
       "Axios",
@@ -52,6 +55,7 @@ export const skills: SkillGroup[] = [
       "SSE",
       "OAuth/JWT",
       "OpenAI API",
+      "Prompt Engineering",
       "Firebase",
       "Jest",
       "Vitest",
