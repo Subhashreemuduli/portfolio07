@@ -4,6 +4,10 @@ import {
   type ContactFormValues,
 } from "@/lib/contact";
 import { isRateLimited } from "@/lib/rate-limit";
+import {
+  isContactEmailConfigured,
+  sendContactEmail,
+} from "@/lib/send-contact-email";
 
 const RATE_LIMIT = 5;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -72,12 +76,35 @@ export async function POST(request: Request) {
     receivedAt: new Date().toISOString(),
   };
 
-  console.info("[contact] New submission", submission);
+  if (!isContactEmailConfigured()) {
+    console.error("[contact] RESEND_API_KEY is not configured.");
 
-  // TODO: Plug in Resend or Nodemailer via environment variables, for example:
-  // RESEND_API_KEY, CONTACT_TO_EMAIL
-  // SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO_EMAIL
-  // Then send `submission` instead of only logging it.
+    if (process.env.NODE_ENV === "production") {
+      return Response.json(
+        {
+          ok: false,
+          error: "Unable to send your message. Please try again later.",
+        },
+        { status: 503 },
+      );
+    }
+
+    console.info("[contact] New submission", submission);
+    return Response.json({ ok: true });
+  }
+
+  try {
+    await sendContactEmail(submission);
+  } catch (error) {
+    console.error("[contact] Failed to send email", error);
+    return Response.json(
+      {
+        ok: false,
+        error: "Unable to send your message. Please try again later.",
+      },
+      { status: 502 },
+    );
+  }
 
   return Response.json({ ok: true });
 }

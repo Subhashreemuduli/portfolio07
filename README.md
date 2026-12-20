@@ -20,13 +20,18 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 ## Environment variables
 
-See `.env.example`. The only app variable is `NEXT_PUBLIC_SITE_URL`.
+See `.env.example`.
 
 | Variable | Required | Description |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Recommended in production | Public origin of the site, with no trailing slash. Used for canonical URLs, Open Graph, the sitemap, robots, and JSON-LD. |
+| `RESEND_API_KEY` | Required in production | Resend API key used to email contact-form submissions. |
+| `CONTACT_TO_EMAIL` | Optional | Inbox that receives contact messages. Defaults to the email in `src/data/profile.ts`. |
+| `CONTACT_FROM_EMAIL` | Optional | Sender shown on contact emails. Defaults to `Portfolio Contact <beth.t@example.com>`. |
 
-If this value is unset on Vercel, the app falls back to the production `*.vercel.app` hostname. After you attach a custom domain, set `NEXT_PUBLIC_SITE_URL` to `https://your-domain.com` and redeploy.
+If `NEXT_PUBLIC_SITE_URL` is unset on Vercel, the app falls back to the production `*.vercel.app` hostname. After you attach a custom domain, set `NEXT_PUBLIC_SITE_URL` to `https://your-domain.com` and redeploy.
+
+Until a domain is verified in Resend, `CONTACT_FROM_EMAIL` must stay on `resend.dev`, and Resend will only deliver to the email address on that Resend account.
 
 Do not commit `.env.local` or other secret env files. `.env.example` is safe to commit.
 
@@ -49,7 +54,7 @@ Requires Node.js 20.9 or newer.
 3. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the live URL, then deploy.
 4. After the custom domain is connected, update `NEXT_PUBLIC_SITE_URL` and redeploy.
 
-The contact form posts to `/api/contact`. Keep that route available in production. Submissions are currently validated and logged on the server; they are not emailed until a mail provider is added.
+The contact form posts to `/api/contact`. Keep that route available in production. Set `RESEND_API_KEY` in Vercel so submissions are emailed to `CONTACT_TO_EMAIL`.
 
 ## What to edit
 
