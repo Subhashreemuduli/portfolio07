@@ -11,12 +11,24 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Optional: set the public site URL used by metadata, the sitemap, and JSON-LD.
+Optional: copy `.env.example` to `.env.local` and set the public site URL used by metadata, the sitemap, and JSON-LD.
 
 ```bash
 # .env.local
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
+
+## Environment variables
+
+See `.env.example`. The only app variable is `NEXT_PUBLIC_SITE_URL`.
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Recommended in production | Public origin of the site, with no trailing slash. Used for canonical URLs, Open Graph, the sitemap, robots, and JSON-LD. |
+
+If this value is unset on Vercel, the app falls back to the production `*.vercel.app` hostname. After you attach a custom domain, set `NEXT_PUBLIC_SITE_URL` to `https://your-domain.com` and redeploy.
+
+Do not commit `.env.local` or other secret env files. `.env.example` is safe to commit.
 
 ## Build
 
@@ -28,13 +40,16 @@ npm run start
 
 `npm run start` serves the production build on [http://localhost:3000](http://localhost:3000).
 
+Requires Node.js 20.9 or newer.
+
 ## Deploy
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the live domain in the host environment.
-2. Run `npm run build`.
-3. Deploy the Next.js app with `npm run start`, or connect the repo to Vercel / another Node host.
+1. Push this repository to GitHub.
+2. Import the repo in [Vercel](https://vercel.com/new). Framework preset should be Next.js.
+3. Set `NEXT_PUBLIC_SITE_URL` in Vercel to the live URL, then deploy.
+4. After the custom domain is connected, update `NEXT_PUBLIC_SITE_URL` and redeploy.
 
-The contact form posts to `/api/contact`. Keep that route available in production.
+The contact form posts to `/api/contact`. Keep that route available in production. Submissions are currently validated and logged on the server; they are not emailed until a mail provider is added.
 
 ## What to edit
 
